@@ -27,26 +27,30 @@ import java.util.concurrent.Callable;
 
 @Command(name = "delete-version-export",
          mixinStandardHelpOptions = true,
-         description = "Deletes a dataset version export. If it is the only version export for the parent dataset, the parent dataset is also deleted.")
+         description =
+             "Deletes a dataset version export. If it is the only version export for the parent dataset, the parent dataset is also deleted. The "
+                 + "service first writes an SQL script that restores the deleted records; its path is printed to stdout. Deletion must be enabled in the "
+                 + "configuration of the service.")
 @RequiredArgsConstructor
 public class DeleteVersionExport implements Callable<Integer> {
     @NonNull
     private final DefaultApi api;
 
-    @Parameters(index = "0", paramLabel = "<urn>", description = "The NBN of the dataset.")
+    @Parameters(index = "0", paramLabel = "<nbn>", description = "The NBN of the dataset.")
     private String nbn;
 
     @Parameters(index = "1", paramLabel = "<version>", description = "The OCFL object version number to delete.")
     private Integer version;
 
-    @Option(names = {"-f", "--force"}, description = "Force deletion even if it's not the latest version.")
+    @Option(names = { "-f", "--force" }, description = "Force deletion even if it's not the latest version.")
     private boolean force;
 
     @Override
     public Integer call() {
         try {
-            api.deleteVersionExport(nbn, version, force);
-            System.err.println("Successfully deleted version export " + nbn + " " + version);
+            var result = api.deleteVersionExport(nbn, version, force);
+            System.err.println("Successfully deleted version export " + nbn + " " + version + "; restore script:");
+            System.out.println(result.getRestoreScript());
         }
         catch (ApiException e) {
             System.err.println("Error deleting version export: " + e.getMessage());
