@@ -27,8 +27,8 @@ import java.util.concurrent.Callable;
 @Command(name = "delete-dataset",
          mixinStandardHelpOptions = true,
          description =
-             "Deletes a dataset with all its version exports. The service first writes an SQL script that restores the deleted records; its path is "
-                 + "printed to stdout. Deletion must be enabled in the configuration of the service.")
+             "Deletes a dataset with all its version exports. The service first writes an SQL script that restores the deleted records to its "
+                 + "restore scripts directory. Deletion must be enabled in the configuration of the service.")
 @RequiredArgsConstructor
 public class DeleteDataset implements Callable<Integer> {
     @NonNull
@@ -40,9 +40,8 @@ public class DeleteDataset implements Callable<Integer> {
     @Override
     public Integer call() {
         try {
-            var result = api.deleteDataset(nbn);
-            System.err.println("Successfully deleted dataset " + nbn + "; restore script:");
-            System.out.println(result.getRestoreScript());
+            api.deleteDataset(nbn);
+            System.err.println("Successfully deleted dataset " + nbn + "; the restore script is in the restore scripts directory of the service");
         }
         catch (ApiException e) {
             System.err.println("Error deleting dataset: " + e.getMessage());

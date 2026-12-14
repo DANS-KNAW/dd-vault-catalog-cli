@@ -29,8 +29,8 @@ import java.util.concurrent.Callable;
          mixinStandardHelpOptions = true,
          description =
              "Deletes a dataset version export. If it is the only version export for the parent dataset, the parent dataset is also deleted. The "
-                 + "service first writes an SQL script that restores the deleted records; its path is printed to stdout. Deletion must be enabled in the "
-                 + "configuration of the service.")
+                 + "service first writes an SQL script that restores the deleted records to its restore scripts directory. Deletion must be enabled in "
+                 + "the configuration of the service.")
 @RequiredArgsConstructor
 public class DeleteVersionExport implements Callable<Integer> {
     @NonNull
@@ -48,9 +48,9 @@ public class DeleteVersionExport implements Callable<Integer> {
     @Override
     public Integer call() {
         try {
-            var result = api.deleteVersionExport(nbn, version, force);
-            System.err.println("Successfully deleted version export " + nbn + " " + version + "; restore script:");
-            System.out.println(result.getRestoreScript());
+            api.deleteVersionExport(nbn, version, force);
+            System.err.println("Successfully deleted version export " + nbn + " " + version
+                + "; the restore script is in the restore scripts directory of the service");
         }
         catch (ApiException e) {
             System.err.println("Error deleting version export: " + e.getMessage());

@@ -25,8 +25,8 @@ Use `vault-catalog <subcommand> --help` for more information on a subcommand.
 ### Deleting
 
 Deleting datasets and version exports is disabled by default; it must be enabled in the configuration of the `dd-vault-catalog` service. Before deleting
-any records, the service writes an SQL script that restores them. The `delete-dataset` and `delete-version-export` commands print the path of this
-script (on the server) to stdout. To undo the deletion, run the script against the database of the service, as the database user of the service (see the documentation of `dd-vault-catalog`).
+any records, the service writes an SQL script that restores them. All restore scripts are written to one fixed directory on the server of the service,
+the restore scripts directory in its configuration; see the documentation of `dd-vault-catalog` for the names of the scripts and how to run them.
 
 [REST API]: {{ vault_catalog_api }}
 
