@@ -25,12 +25,12 @@
         <version>4.0.1</version>
     </parent>
     <artifactId>dd-vault-catalog-cli</artifactId>
-    <version>3.0.0</version>
+    <version>3.0.1-SNAPSHOT</version>
     <name>DD Vault Catalog CLI</name>
     <scm>
         <connection>scm:git:https://github.com/DANS-KNAW/dd-vault-catalog-cli</connection>
         <developerConnection>scm:git:ssh://github.com/DANS-KNAW/dd-vault-catalog-cli</developerConnection>
-        <tag>v3.0.0</tag>
+        <tag>HEAD</tag>
         <url>https://github.com/DANS-KNAW/dd-vault-catalog-cli</url>
     </scm>
 
